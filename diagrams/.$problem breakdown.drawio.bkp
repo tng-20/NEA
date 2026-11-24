@@ -1,0 +1,57 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="YBKJDQJ5-_Rq5qD1rWbc">
+    <mxGraphModel dx="1168" dy="697" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3300" pageHeight="4681" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dG3d_ewS0fXZ-lOSVQl5-6" edge="1" parent="1" source="dG3d_ewS0fXZ-lOSVQl5-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="dG3d_ewS0fXZ-lOSVQl5-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="150" />
+              <mxPoint x="700" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dG3d_ewS0fXZ-lOSVQl5-7" edge="1" parent="1" source="dG3d_ewS0fXZ-lOSVQl5-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="dG3d_ewS0fXZ-lOSVQl5-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="150" />
+              <mxPoint x="860" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dG3d_ewS0fXZ-lOSVQl5-8" edge="1" parent="1" source="dG3d_ewS0fXZ-lOSVQl5-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="dG3d_ewS0fXZ-lOSVQl5-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="150" />
+              <mxPoint x="1020" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dG3d_ewS0fXZ-lOSVQl5-9" edge="1" parent="1" source="dG3d_ewS0fXZ-lOSVQl5-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="dG3d_ewS0fXZ-lOSVQl5-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="150" />
+              <mxPoint x="1180" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dG3d_ewS0fXZ-lOSVQl5-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Problem" vertex="1">
+          <mxGeometry height="60" width="120" x="880" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="dG3d_ewS0fXZ-lOSVQl5-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Inventory" vertex="1">
+          <mxGeometry height="60" width="120" x="640" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="dG3d_ewS0fXZ-lOSVQl5-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Payment" vertex="1">
+          <mxGeometry height="60" width="120" x="800" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="dG3d_ewS0fXZ-lOSVQl5-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Accounting" vertex="1">
+          <mxGeometry height="60" width="120" x="960" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="dG3d_ewS0fXZ-lOSVQl5-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Keyword search" vertex="1">
+          <mxGeometry height="60" width="120" x="1120" y="160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
