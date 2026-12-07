@@ -1,0 +1,113 @@
+erDiagram
+    CUSTOMER {
+        UUID CustomerID PK "NOT NULL"
+        VarChar FirstName "NOT NULL"
+        VarChar LastName "NOT NULL"
+        VarChar Email "NOT NULL"
+        VarChar Password "NOT NULL"
+        Date DateOfBirth "NOT NULL"
+        VarChar PhoneNumber "NOT NULL"
+        Timestamp DateCreated "NOT NULL"
+    }
+    EMPLOYEES {
+        UUID EmployeID PK "NOT NULL"
+        VarChar FirstName "NOT NULL"
+        VarChar LastName "NOT NULL"
+        VarChar Email "NOT NULL"
+        VarChar Password "NOT NULL"
+        VarChar PhoneNumber "NOT NULL"
+        Timestamp DateCreated "NOT NULL"
+    }
+    ORDERS {
+        Serial OrderID PK "NOT NULL"
+        UUID CustomerID FK "NOT NULL"
+    }
+    BASKET {
+        Serial BasketID PK "NOT NULL"
+        UUID CustomerID FK "NOT NULL"
+    }
+    CUSTOMERSESSIONS {
+        UUID SessionID PK "NOT NULL"
+        UUID CustomerID FK "NOT NULL"
+        Timestamp DateCreated "NOT NULL"
+        Timestamp LastActive "NOT NULL"
+    }
+    EMPLOYEESESSIONS {
+        UUID SessionID PK "NOT NULL"
+        UUID EmployeID FK "NOT NULL"
+        Timestamp DateCreated "NOT NULL"
+        Timestamp LastActive "NOT NULL"
+    }
+    REVIEWS {
+        UUID CustomerID FK, PK "NOT NULL"
+        UUID ProductID FK, PK "NOT NULL"
+        Number Rating "NOT NULL"
+        Date DateCreated "NOT NULL"
+        TEXT Review "NOT NULL"
+    }
+    ORDERLINE {
+        SERIAL OrderID FK, PK "NOT NULL"
+        UUID ProductID FK, PK "NOT NULL"
+        Number Amount "NOT NULL"
+        Real PriceEach "NOT NULL"
+    }
+    BASKETLINE {
+        SERIAL BasketID FK, PK "NOT NULL"
+        UUID ProductID FK, PK "NOT NULL"
+        Number Amount "NOT NULL"
+        Real PriceEach "NOT NULL"
+    }
+    PRODUCT {
+        UUID ProductID PK "NOT NULL"
+        VarChar SKU "NOT NULL"
+        VarChar Title "NOT NULL"
+        Real[] TitleEmbedding "NOT NULL"
+        VarChar Description "NOT NULL"
+        Real Price "NOT NULL"
+        jsonb[] Attributes "NOT NULL"
+        Real[] ItemEmbedding "NOT NULL"
+        Number Stock "NOT NULL"
+        VarChar[] Images "NOT NULL"
+    }
+    PRODUCTCATEGORY {
+        UUID ProductID FK, PK "NOT NULL"
+        UUID CategoryID FK, PK "NOT NULL"
+    }
+    CATEGORIES {
+        UUID CategoryID PK "NOT NULL"
+        UUID ParentCategoryID FK "REFERENCES CategoryID"
+        VarChar Title "NOT NULL"
+    }
+    ATTRIBUTES {
+        Serial AttributeID PK "NOT NULL"
+        VarChar Title "NOT NULL"
+        VarChar Type "NOT NULL"
+    }
+    CUSTOMERINTERACTIONS {
+        Serial InteractionID PK "NOT NULL"
+        UUID CustomerID FK "NOT NULL"
+        UUID ProductID FK "NOT NULL"
+        VarChar Type "NOT NULL"
+        jsonb Data "NOT NULL"
+        Timestamp Date "NOT NULL"
+    }
+
+    CUSTOMER ||--o{ ORDERS: ""
+    CUSTOMER ||--o{ CUSTOMERSESSIONS: ""
+    CUSTOMER ||--o{ REVIEWS: ""
+    CUSTOMER ||--o| BASKET: ""
+    CUSTOMER ||--o{ CUSTOMERINTERACTIONS: ""
+
+    EMPLOYEES ||--o{ EMPLOYEESESSIONS: ""
+
+    BASKET ||--|{ BASKETLINE: ""
+
+    ORDERS ||--|{ ORDERLINE: ""
+
+    PRODUCT ||--o{ REVIEWS: ""
+    PRODUCT ||--o{ ORDERLINE: ""
+    PRODUCT ||--o{ BASKETLINE: ""
+    PRODUCT ||--o{ PRODUCTCATEGORY: ""
+
+    CATEGORIES ||--o{ CATEGORIES: ""
+    CATEGORIES ||--o{ PRODUCTCATEGORY: ""
