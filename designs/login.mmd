@@ -1,0 +1,28 @@
+flowchart TD
+    Start(["Start"])
+    CheckSession{"Client checks
+        if has session ID"}
+    CheckValidSession{"Is ID valid"}
+    LogOut["Client deletes ID
+        and user is
+        logged out"]
+    EmailIn[/"User enters
+        email"/]
+    PasswordIn[/"User enters
+        password"/]
+    PasswordHash["Password is
+        hashed on server"]
+    EmailCheck{"Does email exist"}
+    PasswordHashCheck{"Does password hash
+        match stored hash"}
+    Success["Returns session
+        ID"]
+    Fail["Returns an error"]
+    End(["End"])
+
+    Start --> CheckSession -- No --> EmailIn --> PasswordIn --> PasswordHash --> EmailCheck -- Yes --> PasswordHashCheck -- Yes --> Success --> End
+    CheckSession -- Yes --> CheckValidSession -- Yes --> End
+    CheckValidSession -- No --> LogOut --> CheckSession
+    EmailCheck -- No --> Fail
+    PasswordHashCheck -- No --> Fail
+    Fail --> End

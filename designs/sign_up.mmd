@@ -1,0 +1,29 @@
+flowchart TD
+    Start(["Start"])
+    UserEmail[/"User enters
+        email"/]
+    UserPassword[/"User enters
+        password"/]
+    CheckEmail{"Does email exist"}
+    CheckPassword{"Is password
+        good enough"}
+    HashPassword["Password is
+        hashed"]
+    PersonalDetails[/"User enters
+        personal
+        information"/]
+    Store["Details and
+        information
+        is stored"]
+    CreateSession["Returns new
+        session"]
+    EmailFail["Returns email is
+        used"]
+    PasswordFail["Returns
+        password
+        is not strong"]
+    End(["End"])
+
+    Start --> UserEmail --> UserPassword --> CheckEmail -- No --> CheckPassword -- yes --> HashPassword --> PersonalDetails --> Store --> CreateSession --> End
+    CheckEmail -- Yes --> EmailFail --> End
+    CheckPassword -- No --> PasswordFail --> End
