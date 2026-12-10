@@ -1,0 +1,34 @@
+flowchart TD
+    Start(["Start"])
+    CustomerInteractions[("Customers
+        Interaction")]
+    CreateVectors["Create
+        user interaction
+        vectors"]
+    EachCategory{"Has compared
+        all categories"}
+    EachProduct{"Has compared
+        all products"}
+    Products[("Products")]
+    Compare["Compare each
+        product vector
+        user vector"]
+    StoreSimilarity["Store similarity
+        result in
+        dictionary with
+        product id as
+        key"]
+    StoreCategory["Store dictionary
+        in dictionary
+        with category id
+        as key"]
+    Return["Return resultant
+        dictionary"]
+    End(["End"])
+
+    CustomerInteractions --> CreateVectors
+    Products -- is in CategoryID --> Compare
+
+    Start --> CreateVectors --> EachCategory -- No --> EachProduct -- No --> Compare --> StoreSimilarity --> EachProduct
+    EachProduct -- Yes --> StoreCategory --> EachCategory
+    EachCategory -- Yes --> Return --> End
