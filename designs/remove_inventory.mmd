@@ -1,0 +1,31 @@
+flowchart TD
+    Start(["Start"])
+    Product[/"User enter
+        product ID"/]
+    Stock[/"User/system
+        enters stock
+        decrease"/]
+    Authorisation{"Is origin from
+        logged in console"}
+    Exists{"Does productID
+        exist"}
+    Orders{"Is origin from
+        server"}
+    CheckStock{"Is stock a
+        positive number?"}
+    Update["decrease stock"]
+    Success["Returns stock
+        updated"]
+    Forbidden["Returns 403"]
+    Nonexistent["Returns product
+        doesn't exist"]
+    Negative["Returns stock
+        cannot be
+        negative"]
+    End(["End"])
+
+    Start --> Product --> Stock --> Authorisation -- Yes --> Exists -- Yes --> CheckStock -- Yes --> Update --> Success --> End
+    Authorisation -- No --> Orders -- No --> Forbidden --> End
+    Orders -- Yes --> Exists
+    Exists -- No --> Nonexistent --> End
+    CheckStock -- No --> Negative --> End
