@@ -1,0 +1,30 @@
+flowchart TD
+    Start(["Start"])
+    Title[/"User enters title"/]
+    Decription[/"User enters
+        description"/]
+    Attributes[/"User adds
+        attributes"/]
+    Price[/"User adds price"/]
+    Images[/"User uploads
+        images"/]
+    Authorisation{"Is origin from
+        logged in console"}
+    AllAtributes{"Has all
+        attributes
+        been checked"}
+    CheckType{"Is attribute
+        type in type list"}
+    UploadImages["Upload images
+        to S3"]
+    Sucess["Returns success"]
+    Forbidden["Returns 403"]
+    AttributesType["Returns
+        attribute
+        type not exist"]
+    End(["End"])
+
+    Start --> Title --> Decription --> Price --> Images --> Attributes --> Authorisation -- Yes --> AllAtributes -- yes --> UploadImages --> Sucess --> End
+    Authorisation -- No --> Forbidden --> End
+    AllAtributes -- No --> CheckType -- Yes --> AllAtributes
+    CheckType -- No --> AttributesType --> End

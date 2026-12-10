@@ -1,0 +1,20 @@
+flowchart TD
+    Start(["Start"])
+    Product[/"User enter
+        productID"/]
+    Authorisation{"Is origin from
+        logged in console"}
+    Exists{"Does producID
+        exist"}
+    Delete["Delete row with
+        productID"]
+    Sucess["Returns product
+        deleted"]
+    Forbidden["Returns 403"]
+    Nonexistent["Returns product
+        doesn't exist"]
+    End(["End"])
+
+    Start --> Product --> Authorisation -- Yes --> Exists -- Yes --> Delete --> Sucess --> End
+    Authorisation -- No --> Forbidden --> End
+    Exists -- No --> Nonexistent --> End

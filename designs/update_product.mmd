@@ -1,0 +1,26 @@
+flowchart TD
+    Start(["Start"])
+    Product[/"User enter
+        product ID"/]
+    Field[/"User provides
+        update in form
+        field: update"/]
+    Authorisation{"Is origin from
+        logged in console"}
+    Exists{"Does productID
+        exist"}
+    Type{"Is input correct"}
+    Success["Returns product
+        updated"]
+    Forbidden["Returns 403"]
+    Nonexistent["Returns product
+        doesn't exist"]
+    TypeFail["Returns type of
+        update doesn't
+        match field type"]
+    End(["End"])
+
+    Start --> Product --> Field --> Authorisation -- Yes --> Exists -- Yes --> Type -- Yes --> Success --> End
+    Authorisation -- No --> Forbidden --> End
+    Exists -- No --> Nonexistent --> End
+    Type -- No --> TypeFail --> End
