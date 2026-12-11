@@ -1,0 +1,11 @@
+flowchart TD
+    Start(["Start"])
+    BasketID{"Does BasketID exists"}
+    Loggedin{"Is user logged in"}
+    Get["Get basketID from server"]
+    Load["Load basket"]
+    End(["End"])
+
+    Start --> BasketID -- Yes --> Load --> End
+    BasketID --> No --> Loggedin -- Yes --> Get --> Load
+    Loggedin -- No --> End

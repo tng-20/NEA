@@ -1,0 +1,21 @@
+flowchart TD
+    Start(["Start"])
+    Product[/"User enter
+        product ID"/]
+    Amount[/"User enters amount"/]
+    Exists{"Does productID
+        exist"}
+    StockExists{"Is more stock
+        than amount"}
+    Add["Products adds to basket"]
+    Decrease["Stock is decreased"]
+    Success["Returns new basket"]
+    NoStock["Returns not
+        enough stock"]
+    Nonexistent["Returns product
+        doesn't exist"]
+    End(["End"])
+
+    Start --> Product --> Amount --> Exists -- Yes --> StockExists -- Yes --> Add --> Decrease --> Success --> End
+    Exists -- No --> Nonexistent --> End
+    StockExists -- No --> NoStock --> End

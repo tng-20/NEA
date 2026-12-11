@@ -1,0 +1,12 @@
+flowchart TD
+    Start(["Start"])
+    Loggedin{"Is user signed in"}
+    SaveNoID["Basket is saved on server"]
+    SaveID["Basket is saved on server
+        with CustomerID"]
+    BasketID["Server returns
+        basketID"]
+    End(["End"])
+
+    Start --> Loggedin -- Yes --> SaveID --> BasketID --> Store --> End
+    Loggedin -- No --> SaveNoID --> Store
