@@ -1,13 +1,9 @@
 flowchart TD
     Start(["Start"])
-    All{"Has all products
-        been checked"}
-    Below{"Is stock below
-        threshold"}
-    Add["Add product to
-        low stock list"]
-    Return["Return list
-        of low stock"]
+    All{"Has all products been checked"}
+    Below{"Is stock below threshold"}
+    Add["Add product to low stock list"]
+    Return["Return list of low stock"]
     End(["End"])
 
     Start --> All -- No --> Below --> Yes --> Add --> All

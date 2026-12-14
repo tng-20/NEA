@@ -1,15 +1,9 @@
 flowchart TD
     Start(["Start"])
-    Product[/"User enters
-        productID"/]
-    Exists{"Does producID
-        exist"}
-    Returns["Returns: title,
-        price, description,
-        attributes,
-        reviews, images"]
-    Nonexistent["Returns product
-        doesn't exist"]
+    Product[/"User enters productID"/]
+    Exists{"Does producID exist"}
+    Returns["Returns: title, price, description, attributes, reviews, images"]
+    Nonexistent["Returns product doesn't exist"]
     End(["End"])
 
     Start --> Product --> Exists -- Yes --> Returns --> End
