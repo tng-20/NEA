@@ -1,0 +1,15 @@
+flowchart TD
+    Start(["Start"])
+    Order[/"User enters orderID"/]
+    Loggedin{"Is user signed in"}
+    IsUser{"Does order belong to customer"}
+    IsEmployee{"Is user an employee"}
+    Show["Show order details"]
+    Forbidden["Returns 403"]
+    NeedLogin["Returns needs to be logged in"]
+    End(["End"])
+
+    Start --> Order --> Loggedin -- Yes --> IsUser -- Yes --> Show --> End
+    Loggedin -- No --> NeedLogin --> End
+    IsUser -- No --> IsEmployee -- Yes --> Show --> End
+    IsEmployee -- No --> Forbidden --> End

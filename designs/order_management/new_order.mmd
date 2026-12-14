@@ -1,0 +1,13 @@
+flowchart TD
+    Start(["Start"])
+    Loggedin{"Is user signed in"}
+    PlaceOrder["Create new order"]
+    BasketConvert{"Has all lines of basket been added"}
+    AddLine["Add basket line to order line"]
+    RemoveID["Remove basketID stored on device"]
+    Success["Returns order placed successfully"]
+    NeedLogin["Returns customer needs to be logged in"]
+    End(["End"])
+
+    Start --> Loggedin -- Yes --> PlaceOrder --> BasketConvert -- No --> AddLine --> BasketConvert -- Yes --> RemoveID --> Success --> End
+    Loggedin -- No --> NeedLogin --> End
