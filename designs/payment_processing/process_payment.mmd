@@ -1,0 +1,21 @@
+flowchart TD
+    Start(["Start"])
+    Empty{"Is basket empty"}
+    Loggedin{"Is user logged in"}
+    Details[/"User enters payment details"/]
+    subgraph CLIENT
+        GetToken["Details sent to psp and gets customer token"]
+        SendToken["Send token to server"]
+    end
+    PassToken["pass token to psp and psp returns success"]
+    IsSuccess{"Is response successful"}
+    NewOrder[["new_order"]]
+    Error["Shows error"]
+    NoEmpty["Basket cannot be empty"]
+    NeedLogin["Returns customer needs to be logged in"]
+    End(["End"])
+
+    Start --> Empty -- No --> Loggedin -- Yes --> Details --> GetToken --> SendToken --> PassToken --> IsSuccess -- Yes --> NewOrder --> End
+    Empty -- Yes --> NoEmpty --> End
+    Loggedin -- No --> NeedLogin --> End
+    IsSuccess -- No --> Error --> End
