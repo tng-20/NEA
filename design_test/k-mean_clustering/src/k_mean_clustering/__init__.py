@@ -58,7 +58,13 @@ def main() -> None:
                 clusters[(x_centeroids[max_kp], y_centeroids[max_kp])]["y"].append(y[e])
 
             # Plot clusters
-            colours = ["r", "g", "b", "c", "m", "y"]
+            colours = [
+                "red", "green", "blue", "cyan", "magenta",
+                "gold", "orange", "purple", "lime", "teal",
+                "brown", "pink", "navy", "coral", "olive",
+                "indigo", "turquoise", "crimson", "salmon",
+                "darkorange"
+            ]
             for kp in range(k):
                 plt.scatter(clusters[(x_centeroids[kp], y_centeroids[kp])]["x"], clusters[(x_centeroids[kp], y_centeroids[kp])]["y"], color=colours[kp])
                 plt.scatter(x_centeroids[kp], y_centeroids[kp], color="k")
@@ -73,8 +79,12 @@ def main() -> None:
             # Get mean centeroids for each cluster
             # Update centeroids
             for kp in range(k):
-                avx = sum(clusters[(old_x_centeroids[kp], old_y_centeroids[kp])]["x"]) / len(clusters[(old_x_centeroids[kp], old_y_centeroids[kp])]["x"])
-                avy = sum(clusters[(old_x_centeroids[kp], old_y_centeroids[kp])]["y"]) / len(clusters[(old_x_centeroids[kp], old_y_centeroids[kp])]["y"])
+                if len(clusters[(old_x_centeroids[kp], old_y_centeroids[kp])]["x"]) != 0:
+                    avx = sum(clusters[(old_x_centeroids[kp], old_y_centeroids[kp])]["x"]) / len(clusters[(old_x_centeroids[kp], old_y_centeroids[kp])]["x"])
+                    avy = sum(clusters[(old_x_centeroids[kp], old_y_centeroids[kp])]["y"]) / len(clusters[(old_x_centeroids[kp], old_y_centeroids[kp])]["y"])
+                else:
+                    avx = randint(int(min(x)), int(max(x)))
+                    avy = randint(int(min(y)), int(max(y)))
                 x_centeroids.append(avx)
                 y_centeroids.append(avy)
 
