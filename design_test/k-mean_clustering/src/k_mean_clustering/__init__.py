@@ -6,6 +6,7 @@ from random import randint
 from math import sqrt, inf
 
 def main() -> None:
+    # Get data from csv file
     with open("embeddings.csv", "r") as file:
         reader = csv.reader(file)
         next(reader)
@@ -17,9 +18,11 @@ def main() -> None:
 
         file.close()
 
+    # Plot visually
     plt.scatter(x, y)
     plt.savefig("vector.png")
 
+    # Generate and plot centeroids
     k = 5
     no_change = True
     x_centeroids = [randint(int(min(x)), int(max(x))) for i in range(k)]
@@ -32,6 +35,7 @@ def main() -> None:
     plt.savefig("centeroids.png")
 
     while no_change:
+        # Clear figure so can be updated
         plt.clf()
 
         clusters: dict[tuple[float, float], dict[str, list[float]]] = {
@@ -39,8 +43,9 @@ def main() -> None:
             for i in range(k)
         }
 
+        # Check if centeroids has changed
         if old_x_centeroids != x_centeroids and old_y_centeroids != y_centeroids:
-
+            # Get the closest centeroid for each data point
             for e in range(x.size):
                 greatest = inf
                 max_kp = 0
@@ -52,8 +57,7 @@ def main() -> None:
                 clusters[(x_centeroids[max_kp], y_centeroids[max_kp])]["x"].append(x[e])
                 clusters[(x_centeroids[max_kp], y_centeroids[max_kp])]["y"].append(y[e])
 
-            print(clusters)
-
+            # Plot clusters
             colours = ["r", "g", "b", "c", "m", "y"]
             for kp in range(k):
                 plt.scatter(clusters[(x_centeroids[kp], y_centeroids[kp])]["x"], clusters[(x_centeroids[kp], y_centeroids[kp])]["y"], color=colours[kp])
@@ -66,6 +70,8 @@ def main() -> None:
             x_centeroids = []
             y_centeroids = []
 
+            # Get mean centeroids for each cluster
+            # Update centeroids
             for kp in range(k):
                 avx = sum(clusters[(old_x_centeroids[kp], old_y_centeroids[kp])]["x"]) / len(clusters[(old_x_centeroids[kp], old_y_centeroids[kp])]["x"])
                 avy = sum(clusters[(old_x_centeroids[kp], old_y_centeroids[kp])]["y"]) / len(clusters[(old_x_centeroids[kp], old_y_centeroids[kp])]["y"])
@@ -73,5 +79,5 @@ def main() -> None:
                 y_centeroids.append(avy)
 
         else:
-
+            # Stop the loop
             no_change = False
